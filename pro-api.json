@@ -12085,6 +12085,93 @@
         }
       }
     },
+    "/onchain/networks/{network}/stats_chart": {
+      "get": {
+        "summary": "DEX Stats Chart by Network",
+        "description": "To get the daily DEX volume, transactions, unique traders and active DEX count based on the provided network",
+        "operationId": "dex-stats-chart-network",
+        "x-mint": {
+          "href": "/reference/dex-stats-chart-network"
+        },
+        "parameters": [
+          {
+            "name": "network",
+            "in": "path",
+            "required": true,
+            "description": "Network ID. \n*refers to [supported networks](/reference/dex-stats-chart-network#supported-networks).",
+            "schema": {
+              "type": "string",
+              "default": "solana"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Data up to number of days ago, including today. \nDefault value: 30 \nValid values: 1...365",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": false,
+            "description": "Data interval. \nDefault value: daily",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "daily"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daily DEX stats of a network",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkStatsChart"
+                },
+                "example": {
+                  "data": {
+                    "id": "solana",
+                    "type": "network_stats_chart",
+                    "attributes": {
+                      "last_updated_at": "2026-12-16T08:05:00Z",
+                      "buckets": [
+                        {
+                          "timestamp": "2026-12-14T00:00:00Z",
+                          "volume_usd": "2076625649.38",
+                          "tx_count": 30321444,
+                          "unique_traders": 778522,
+                          "active_dexes_count": 31
+                        },
+                        {
+                          "timestamp": "2026-12-15T00:00:00Z",
+                          "volume_usd": "1992284773.52",
+                          "tx_count": 29949467,
+                          "unique_traders": 744804,
+                          "active_dexes_count": 34
+                        },
+                        {
+                          "timestamp": "2026-12-16T00:00:00Z",
+                          "volume_usd": "614778360.87",
+                          "tx_count": 9389489,
+                          "unique_traders": 377943,
+                          "active_dexes_count": 29
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/onchain/networks/{network}/pools/{pool_address}/trades": {
       "get": {
         "summary": "Trades by Pool Address",
@@ -26949,6 +27036,83 @@
               "type": "number",
               "nullable": true,
               "description": "1-year price change percentage in target currency"
+            }
+          }
+        }
+      },
+      "NetworkStatsChart": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Network ID"
+              },
+              "type": {
+                "type": "string",
+                "description": "Resource type"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "last_updated_at",
+                  "buckets"
+                ],
+                "properties": {
+                  "last_updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Last recomputed time of the latest daily bucket"
+                  },
+                  "buckets": {
+                    "type": "array",
+                    "description": "Daily DEX stats, oldest first",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "timestamp",
+                        "volume_usd",
+                        "tx_count",
+                        "unique_traders",
+                        "active_dexes_count"
+                      ],
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Start of the UTC day"
+                        },
+                        "volume_usd": {
+                          "type": "string",
+                          "description": "DEX volume in USD"
+                        },
+                        "tx_count": {
+                          "type": "integer",
+                          "description": "Number of swaps (buys and sells)"
+                        },
+                        "unique_traders": {
+                          "type": "integer",
+                          "description": "Number of unique wallets that swapped"
+                        },
+                        "active_dexes_count": {
+                          "type": "integer",
+                          "description": "Number of DEXes with at least one swap"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
