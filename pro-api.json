@@ -5867,6 +5867,303 @@
         }
       }
     },
+    "/derivatives/liquidation_heatmap": {
+      "get": {
+        "summary": "Derivatives Liquidation Heatmap",
+        "description": "To query the estimated liquidation heatmap of a USDT perpetual contract, based on its price and open interest",
+        "operationId": "derivatives-liquidation-heatmap",
+        "x-mint": {
+          "href": "/reference/derivatives-liquidation-heatmap"
+        },
+        "parameters": [
+          {
+            "name": "exchange_id",
+            "in": "query",
+            "required": true,
+            "description": "Derivatives exchange ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "binance_futures",
+                "bybit",
+                "gate_futures"
+              ]
+            }
+          },
+          {
+            "name": "coin_id",
+            "in": "query",
+            "required": true,
+            "description": "Coin ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bitcoin",
+                "ethereum",
+                "solana",
+                "binancecoin",
+                "ripple"
+              ]
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "description": "Liquidation model. \nDefault: a",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "required": false,
+            "description": "Time range. \nDefault: 24h",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "12h",
+                "24h",
+                "3d",
+                "7d",
+                "30d"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estimated liquidation heatmap",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DerivativesLiquidationHeatmap"
+                },
+                "example": {
+                  "exchange_id": "binance_futures",
+                  "coin_id": "bitcoin",
+                  "model": "a",
+                  "duration": "24h",
+                  "updated_at": 1797512340050,
+                  "interval_ms": 300000,
+                  "price_levels": [
+                    45901.375,
+                    45950.724,
+                    46000.073
+                  ],
+                  "runs": [
+                    [
+                      1797468300000,
+                      1797510300000,
+                      46000.073,
+                      0.0611
+                    ],
+                    [
+                      1797494100000,
+                      1797510600000,
+                      45901.375,
+                      0.0549
+                    ],
+                    [
+                      1797503100000,
+                      1797505500000,
+                      45950.724,
+                      0.0549
+                    ],
+                    [
+                      1797505500000,
+                      1797505800000,
+                      45950.724,
+                      0.2337
+                    ],
+                    [
+                      1797505800000,
+                      1797506100000,
+                      45950.724,
+                      0.5191
+                    ],
+                    [
+                      1797506100000,
+                      1797507300000,
+                      45950.724,
+                      0.6949
+                    ],
+                    [
+                      1797507300000,
+                      1797509400000,
+                      45950.724,
+                      0.882
+                    ],
+                    [
+                      1797509400000,
+                      1797510600000,
+                      45950.724,
+                      1.0
+                    ],
+                    [
+                      1797510300000,
+                      1797512400000,
+                      46000.073,
+                      0.268
+                    ],
+                    [
+                      1797510600000,
+                      1797512400000,
+                      45950.724,
+                      0.9451
+                    ]
+                  ],
+                  "candles": [
+                    [
+                      1797511800000,
+                      45644.7,
+                      45729.6,
+                      45633.1,
+                      45655.4
+                    ],
+                    [
+                      1797512100000,
+                      45655.4,
+                      45676.3,
+                      45513.3,
+                      45583.6
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/derivatives/liquidation_map": {
+      "get": {
+        "summary": "Derivatives Liquidation Levels",
+        "description": "To query the estimated liquidation levels still open on a USDT perpetual contract, by price, side and leverage",
+        "operationId": "derivatives-liquidation-map",
+        "x-mint": {
+          "href": "/reference/derivatives-liquidation-map"
+        },
+        "parameters": [
+          {
+            "name": "exchange_id",
+            "in": "query",
+            "required": true,
+            "description": "Derivatives exchange ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "binance_futures",
+                "bybit",
+                "gate_futures"
+              ]
+            }
+          },
+          {
+            "name": "coin_id",
+            "in": "query",
+            "required": true,
+            "description": "Coin ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bitcoin",
+                "ethereum",
+                "solana",
+                "binancecoin",
+                "ripple"
+              ]
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "description": "Liquidation model. \nDefault: a",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "required": false,
+            "description": "Time range. \nDefault: 24h",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "12h",
+                "24h",
+                "3d",
+                "7d",
+                "30d"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estimated liquidation levels still open",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DerivativesLiquidationMap"
+                },
+                "example": {
+                  "exchange_id": "binance_futures",
+                  "coin_id": "bitcoin",
+                  "model": "a",
+                  "duration": "24h",
+                  "updated_at": 1797512400189,
+                  "current_price": 45587.3,
+                  "levels": [
+                    {
+                      "price": 46000.073,
+                      "side": "short",
+                      "leverage": 25,
+                      "value": 0.0611
+                    },
+                    {
+                      "price": 46000.073,
+                      "side": "short",
+                      "leverage": 100,
+                      "value": 0.2069
+                    },
+                    {
+                      "price": 45950.724,
+                      "side": "short",
+                      "leverage": 100,
+                      "value": 0.9451
+                    },
+                    {
+                      "price": 45506.581,
+                      "side": "long",
+                      "leverage": 100,
+                      "value": 0.7663
+                    },
+                    {
+                      "price": 45457.232,
+                      "side": "long",
+                      "leverage": 100,
+                      "value": 0.1787
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/entities/list": {
       "get": {
         "summary": "Entities List",
@@ -27291,6 +27588,170 @@
                       }
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DerivativesLiquidationHeatmap": {
+        "type": "object",
+        "required": [
+          "exchange_id",
+          "coin_id",
+          "model",
+          "duration",
+          "updated_at",
+          "interval_ms",
+          "price_levels",
+          "runs",
+          "candles"
+        ],
+        "properties": {
+          "exchange_id": {
+            "type": "string",
+            "description": "Derivatives exchange ID"
+          },
+          "coin_id": {
+            "type": "string",
+            "description": "Coin ID"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b"
+            ],
+            "description": "Liquidation model"
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "12h",
+              "24h",
+              "3d",
+              "7d",
+              "30d"
+            ],
+            "description": "Time range"
+          },
+          "updated_at": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Time the exchange data runs up to, UNIX timestamp in milliseconds"
+          },
+          "interval_ms": {
+            "type": "integer",
+            "description": "Width of each time column in milliseconds"
+          },
+          "price_levels": {
+            "type": "array",
+            "description": "Middle price of each price level in USDT, lowest first",
+            "items": {
+              "type": "number"
+            }
+          },
+          "runs": {
+            "type": "array",
+            "description": "Estimated liquidations as [from_ms, to_ms, price, value] runs: from_ms and to_ms are when the run starts and ends, UNIX timestamps in milliseconds; price is one of price_levels; value runs from 0 to 1 relative to the largest value. Each run covers neighbouring columns where the value stays the same. Empty cells are left out",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "candles": {
+            "type": "array",
+            "description": "Price candles as [timestamp, open, high, low, close], one per column. timestamp is the column's start time, UNIX timestamp in milliseconds",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "DerivativesLiquidationMap": {
+        "type": "object",
+        "required": [
+          "exchange_id",
+          "coin_id",
+          "model",
+          "duration",
+          "updated_at",
+          "current_price",
+          "levels"
+        ],
+        "properties": {
+          "exchange_id": {
+            "type": "string",
+            "description": "Derivatives exchange ID"
+          },
+          "coin_id": {
+            "type": "string",
+            "description": "Coin ID"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b"
+            ],
+            "description": "Liquidation model"
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "12h",
+              "24h",
+              "3d",
+              "7d",
+              "30d"
+            ],
+            "description": "Time range"
+          },
+          "updated_at": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Time the exchange data runs up to, UNIX timestamp in milliseconds"
+          },
+          "current_price": {
+            "type": "number",
+            "description": "Last price of the contract on this exchange in USDT"
+          },
+          "levels": {
+            "type": "array",
+            "description": "Estimated liquidation levels still open, highest price first",
+            "items": {
+              "type": "object",
+              "required": [
+                "price",
+                "side",
+                "leverage",
+                "value"
+              ],
+              "properties": {
+                "price": {
+                  "type": "number",
+                  "description": "Liquidation price in USDT"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "long",
+                    "short"
+                  ],
+                  "description": "Side that would be liquidated"
+                },
+                "leverage": {
+                  "type": "integer",
+                  "description": "Assumed leverage"
+                },
+                "value": {
+                  "type": "number",
+                  "description": "Relative size from 0 to 1, on the same scale as the heatmap for the same exchange, coin, model and duration"
                 }
               }
             }
