@@ -13489,6 +13489,104 @@
         }
       }
     },
+    "/onchain/wallets/{address}/pnl_chart": {
+      "get": {
+        "summary": "PnL Chart by Wallet Address",
+        "description": "To query the daily realized PnL of a wallet address across networks",
+        "operationId": "wallet-pnl-chart",
+        "x-mint": {
+          "href": "/reference/wallet-pnl-chart"
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "description": "Wallet address.",
+            "schema": {
+              "type": "string",
+              "default": "0x33531a44c2496606c50b46d90d5b334e10e7a119"
+            }
+          },
+          {
+            "name": "networks",
+            "in": "query",
+            "required": true,
+            "description": "Query PnL by networks, comma-separated if more than one. \n*refers to [supported networks](/reference/wallet-pnl-chart#supported-networks).",
+            "schema": {
+              "type": "string",
+              "default": "eth,base"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Data up to number of days ago, including today. \nDefault value: 30 \nValid values: 1...365",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": false,
+            "description": "Data interval. \nDefault value: daily",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "daily"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wallet PnL chart data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletPnlChart"
+                },
+                "example": {
+                  "data": {
+                    "id": "0x33531a44c2496606c50b46d90d5b334e10e7a119",
+                    "type": "wallet_pnl_chart",
+                    "attributes": {
+                      "wallet_address": "0x33531a44c2496606c50b46d90d5b334e10e7a119",
+                      "last_updated_at": "2026-12-17T09:59:47Z",
+                      "buckets": [
+                        {
+                          "timestamp": "2026-12-15T00:00:00Z",
+                          "realized_pnl_usd": "192.54123814",
+                          "cumulative_realized_pnl_usd": "192.54123814",
+                          "trade_count": 2,
+                          "volume_usd": "221.04663814"
+                        },
+                        {
+                          "timestamp": "2026-12-16T00:00:00Z",
+                          "realized_pnl_usd": "424.21115446",
+                          "cumulative_realized_pnl_usd": "616.7523926",
+                          "trade_count": 8,
+                          "volume_usd": "946.09820484"
+                        },
+                        {
+                          "timestamp": "2026-12-17T00:00:00Z",
+                          "realized_pnl_usd": "6521.28127224",
+                          "cumulative_realized_pnl_usd": "7138.03366484",
+                          "trade_count": 3,
+                          "volume_usd": "6551.6753903"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/onchain/categories": {
       "get": {
         "summary": "Categories List",
@@ -27107,6 +27205,88 @@
                         "active_dexes_count": {
                           "type": "integer",
                           "description": "Number of DEXes with at least one swap"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "WalletPnlChart": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Wallet address"
+              },
+              "type": {
+                "type": "string",
+                "description": "Response type"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "wallet_address",
+                  "last_updated_at",
+                  "buckets"
+                ],
+                "properties": {
+                  "wallet_address": {
+                    "type": "string",
+                    "description": "Wallet address queried"
+                  },
+                  "last_updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Last updated time, from the least recently updated requested network. Today's bucket includes trades up to this time"
+                  },
+                  "buckets": {
+                    "type": "array",
+                    "description": "Daily realized PnL and trading activity, oldest first",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "timestamp",
+                        "realized_pnl_usd",
+                        "cumulative_realized_pnl_usd",
+                        "trade_count",
+                        "volume_usd"
+                      ],
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Start of the UTC day"
+                        },
+                        "realized_pnl_usd": {
+                          "type": "string",
+                          "description": "Realized PnL in USD from sells on this day, across the requested networks"
+                        },
+                        "cumulative_realized_pnl_usd": {
+                          "type": "string",
+                          "description": "All-time realized PnL in USD up to and including this day, across the requested networks"
+                        },
+                        "trade_count": {
+                          "type": "integer",
+                          "description": "Number of swaps (buys and sells) by the wallet on this day"
+                        },
+                        "volume_usd": {
+                          "type": "string",
+                          "description": "Volume of those swaps in USD"
                         }
                       }
                     }
