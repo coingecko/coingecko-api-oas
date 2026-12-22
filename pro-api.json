@@ -258,13 +258,27 @@
                 "example": {
                   "coins": [
                     {
-                      "id": "ethereum",
-                      "name": "Ethereum",
-                      "api_symbol": "ethereum",
-                      "symbol": "ETH",
-                      "market_cap_rank": 2,
-                      "thumb": "https://coin-images.coingecko.com/coins/images/279/thumb/ethereum.png",
-                      "large": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png"
+                      "id": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+                      "name": "Semicon Bull 3X ETF (bStocks Tokenized ETF)",
+                      "api_symbol": "semicon-bull-3x-etf-bstocks-tokenized-stock",
+                      "symbol": "SOXLB",
+                      "market_cap_rank": 279,
+                      "thumb": "https://coin-images.coingecko.com/coins/images/102174369/thumb/soxlb-bstocks.png",
+                      "large": "https://coin-images.coingecko.com/coins/images/102174369/large/soxlb-bstocks.png"
+                    }
+                  ],
+                  "rwas": [
+                    {
+                      "id": "spdr-s-p-500-etf-trust",
+                      "name": "SPDR S&P 500 ETF Trust",
+                      "symbol": "SPY",
+                      "asset_type": "etf"
+                    },
+                    {
+                      "id": "invesco-qqq-etf",
+                      "name": "Invesco QQQ ETF",
+                      "symbol": "QQQ",
+                      "asset_type": "etf"
                     }
                   ],
                   "exchanges": [
@@ -279,16 +293,20 @@
                   "icos": [],
                   "categories": [
                     {
-                      "id": "ethereum-pos-iou",
-                      "name": "Ethereum PoS IOU"
+                      "id": "etf",
+                      "name": "ETF"
+                    },
+                    {
+                      "id": "tokenized-exchange-traded-funds-etfs",
+                      "name": "Tokenized Exchange-Traded Funds (ETFs)"
                     }
                   ],
                   "nfts": [
                     {
-                      "id": "ens-ethereum-name-service",
-                      "name": "ENS: Ethereum Name Service",
-                      "symbol": "ENS",
-                      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/373/thumb/ens-ethereum-name-service.png"
+                      "id": "planetfall-on-base",
+                      "name": "Parallel Planetfall [Base]",
+                      "symbol": "LLPF",
+                      "thumb": "https://coin-images.coingecko.com/nft_contracts/images/4589/thumb/parallel-planetfall-base.png"
                     }
                   ]
                 }
@@ -1259,6 +1277,398 @@
                     "price_change_percentage_30d_in_currency": 1.9453890367549207,
                     "price_change_percentage_200d_in_currency": -29.452371850925864,
                     "price_change_percentage_1y_in_currency": -25.214612207475373
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coins/megafilter": {
+      "get": {
+        "summary": "Megafilter for Coins",
+        "description": "To query all the supported coins based on various filters across categories, exchanges and market metrics",
+        "operationId": "coins-megafilter",
+        "x-mint": {
+          "href": "/reference/coins-megafilter"
+        },
+        "parameters": [
+          {
+            "name": "vs_currency",
+            "in": "query",
+            "required": true,
+            "description": "Target currency of coins and market data. \n*refers to [`/simple/supported_vs_currencies`](/reference/simple-supported-currencies)",
+            "schema": {
+              "type": "string",
+              "default": "usd"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "Sort result by field. \nDefault: market_cap_desc",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "market_cap_desc",
+                "market_cap_asc",
+                "volume_desc",
+                "volume_asc",
+                "fdv_desc",
+                "fdv_asc",
+                "market_cap_fdv_ratio_desc",
+                "market_cap_fdv_ratio_asc",
+                "price_desc",
+                "price_asc",
+                "price_change_percentage_1h_desc",
+                "price_change_percentage_1h_asc",
+                "price_change_percentage_24h_desc",
+                "price_change_percentage_24h_asc",
+                "price_change_percentage_7d_desc",
+                "price_change_percentage_7d_asc",
+                "price_change_percentage_14d_desc",
+                "price_change_percentage_14d_asc",
+                "price_change_percentage_30d_desc",
+                "price_change_percentage_30d_asc"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page through results. \nDefault: 1",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sparkline",
+            "in": "query",
+            "required": false,
+            "description": "Include sparkline 7-day data. \nDefault: false",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "price_change_percentage",
+            "in": "query",
+            "required": false,
+            "description": "Include price change percentage timeframe, comma-separated if querying more than 1 timeframe. \nValid values: `1h`, `24h`, `7d`, `14d`, `30d`, `200d`, `1y`",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "Language background. \nDefault: en",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ar",
+                "bg",
+                "cs",
+                "da",
+                "de",
+                "el",
+                "en",
+                "es",
+                "fi",
+                "fr",
+                "he",
+                "hi",
+                "hr",
+                "hu",
+                "id",
+                "it",
+                "ja",
+                "ko",
+                "lt",
+                "nl",
+                "no",
+                "pl",
+                "pt",
+                "ro",
+                "ru",
+                "sk",
+                "sl",
+                "sv",
+                "th",
+                "tr",
+                "uk",
+                "vi",
+                "zh",
+                "zh-tw"
+              ]
+            }
+          },
+          {
+            "name": "precision",
+            "in": "query",
+            "required": false,
+            "description": "Decimal places for currency price value",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12",
+                "13",
+                "14",
+                "15",
+                "16",
+                "17",
+                "18"
+              ]
+            }
+          },
+          {
+            "name": "include_rehypothecated",
+            "in": "query",
+            "required": false,
+            "description": "Include rehypothecated tokens in results. When true, returns `market_cap_rank_with_rehypothecated` field. \nDefault: false",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Filter based on coins' category. \n*refers to [`/coins/categories/list`](/reference/coins-categories-list)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exchange_id",
+            "in": "query",
+            "required": false,
+            "description": "Filter based on exchange ID. \n*refers to [`/exchanges/list`](/reference/exchanges-list)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asset_platform_id",
+            "in": "query",
+            "required": false,
+            "description": "Filter based on asset platform ID. \n*refers to [`/asset_platforms`](/reference/asset-platforms-list)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "market_cap_usd_min",
+            "in": "query",
+            "required": false,
+            "description": "Minimum market cap in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "market_cap_usd_max",
+            "in": "query",
+            "required": false,
+            "description": "Maximum market cap in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "volume_usd_min",
+            "in": "query",
+            "required": false,
+            "description": "Minimum 24hr trading volume in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "volume_usd_max",
+            "in": "query",
+            "required": false,
+            "description": "Maximum 24hr trading volume in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "price_usd_min",
+            "in": "query",
+            "required": false,
+            "description": "Minimum price in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "price_usd_max",
+            "in": "query",
+            "required": false,
+            "description": "Maximum price in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "fdv_usd_min",
+            "in": "query",
+            "required": false,
+            "description": "Minimum fully diluted valuation in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "fdv_usd_max",
+            "in": "query",
+            "required": false,
+            "description": "Maximum fully diluted valuation in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "market_cap_fdv_ratio_min",
+            "in": "query",
+            "required": false,
+            "description": "Minimum market cap to fully diluted valuation ratio \nValid values: 0...1",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "market_cap_fdv_ratio_max",
+            "in": "query",
+            "required": false,
+            "description": "Maximum market cap to fully diluted valuation ratio \nValid values: 0...1",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "price_change_percentage_min",
+            "in": "query",
+            "required": false,
+            "description": "Minimum price change percentage in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "price_change_percentage_max",
+            "in": "query",
+            "required": false,
+            "description": "Maximum price change percentage in USD",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "price_change_percentage_duration",
+            "in": "query",
+            "required": false,
+            "description": "Timeframe for `price_change_percentage_min` and `price_change_percentage_max`. Required when either is set. \nOnly used for filtering. To return price change fields, use `price_change_percentage`.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1h",
+                "24h",
+                "7d",
+                "14d",
+                "30d"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of filtered coins with market data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoinsMegafilter"
+                },
+                "example": [
+                  {
+                    "id": "bitcoin",
+                    "symbol": "btc",
+                    "name": "Bitcoin",
+                    "image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
+                    "current_price": 63035,
+                    "market_cap": 1267855911398,
+                    "market_cap_rank": 1,
+                    "fully_diluted_valuation": 1267855911398,
+                    "total_volume": 31334295551,
+                    "high_24h": 64864,
+                    "low_24h": 62068,
+                    "price_change_24h": -1406.0001232204377,
+                    "price_change_percentage_24h": -2.21464,
+                    "market_cap_change_24h": -28279701582.40454,
+                    "market_cap_change_percentage_24h": -2.18185,
+                    "circulating_supply": 20113584.0,
+                    "total_supply": 20113584.0,
+                    "max_supply": 21000000.0,
+                    "ath": 126080,
+                    "ath_change_percentage": -50.00407,
+                    "ath_date": "2025-10-06T10:57:42.000Z",
+                    "atl": 67.81,
+                    "atl_change_percentage": 92859.3539,
+                    "atl_date": "2013-07-05T16:00:00.000Z",
+                    "roi": null,
+                    "last_updated": "2026-11-19T03:48:54.000Z",
+                    "market_cap_fdv_ratio": 1
+                  },
+                  {
+                    "id": "ethereum",
+                    "symbol": "eth",
+                    "name": "Ethereum",
+                    "image": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
+                    "current_price": 1782.4,
+                    "market_cap": 217868175292,
+                    "market_cap_rank": 2,
+                    "fully_diluted_valuation": 217868175449,
+                    "total_volume": 10349983788,
+                    "high_24h": 1817.16,
+                    "low_24h": 1734.01,
+                    "price_change_24h": -22.305224700353392,
+                    "price_change_percentage_24h": -1.24977,
+                    "market_cap_change_24h": -2721120421.222595,
+                    "market_cap_change_percentage_24h": -1.23357,
+                    "circulating_supply": 122233327.7069443,
+                    "total_supply": 122233327.79516056,
+                    "max_supply": null,
+                    "ath": 4946.05,
+                    "ath_change_percentage": -63.96321,
+                    "ath_date": "2025-08-24T11:21:03.000Z",
+                    "atl": 0.432979,
+                    "atl_change_percentage": 411559.10922,
+                    "atl_date": "2015-10-19T16:00:00.000Z",
+                    "roi": {
+                      "times": 43.309089628863546,
+                      "currency": "btc",
+                      "percentage": 4330.908962886355
+                    },
+                    "last_updated": "2026-11-19T03:48:54.000Z",
+                    "market_cap_fdv_ratio": 0.9999999992782962
                   }
                 ]
               }
@@ -3492,7 +3902,7 @@
     "/rwas/list": {
       "get": {
         "summary": "RWA List",
-        "description": "To query all the supported tokenized real world assets (RWAs) on CoinGecko with RWA ID, name and symbol",
+        "description": "To query all the supported real world assets (RWAs) on CoinGecko with RWA ID, name and symbol",
         "operationId": "rwas-list",
         "x-mint": {
           "href": "/reference/rwas-list"
@@ -3601,6 +4011,15 @@
             "description": "Filter based on RWAs' issuer. \n*refers to [`/rwas/issuers/list`](/reference/rwas-issuers-list)",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "include_non_tokenized",
+            "in": "query",
+            "required": false,
+            "description": "Include non-tokenized RWAs, which have no tokenized market data. \nDefault: false",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -4877,6 +5296,84 @@
         "x-mint": {
           "href": "/reference/derivatives-tickers"
         },
+        "parameters": [
+          {
+            "name": "coin_ids",
+            "in": "query",
+            "required": false,
+            "description": "Coins' IDs, comma-separated if querying more than 1 coin. \n*refers to [`/coins/list`](/reference/coins-list)",
+            "schema": {
+              "type": "string",
+              "default": "bitcoin"
+            }
+          },
+          {
+            "name": "rwa_ids",
+            "in": "query",
+            "required": false,
+            "description": "RWAs' IDs, comma-separated if querying more than 1 RWA. \n*refers to [`/rwas/list`](/reference/rwas-list)",
+            "schema": {
+              "type": "string",
+              "default": "gold"
+            }
+          },
+          {
+            "name": "exchange_ids",
+            "in": "query",
+            "required": false,
+            "description": "Derivatives exchanges' IDs, comma-separated if querying more than 1 exchange. \n*refers to [`/derivatives/exchanges/list`](/reference/derivatives-exchanges-list)",
+            "schema": {
+              "type": "string",
+              "default": "binance_futures"
+            }
+          },
+          {
+            "name": "contract_type",
+            "in": "query",
+            "required": false,
+            "description": "Filter by contract type.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "perpetual",
+                "futures"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page through results. \nDefault: 1",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Total results per page. \nDefault: 100 \nValid values: 1...250",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "Sort result by field.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open_interest_desc",
+                "open_interest_asc",
+                "volume_desc",
+                "volume_asc"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "List of derivative tickers",
@@ -4890,6 +5387,9 @@
                     "market": "Binance (Futures)",
                     "symbol": "BTCUSDT",
                     "index_id": "BTC",
+                    "coin_id": "bitcoin",
+                    "rwa_id": null,
+                    "exchange_id": "binance_futures",
                     "price": "77034.8",
                     "price_percentage_change_24h": -1.1733397846861013,
                     "contract_type": "perpetual",
@@ -4904,18 +5404,21 @@
                   },
                   {
                     "market": "Binance (Futures)",
-                    "symbol": "ETHUSDT",
-                    "index_id": "ETH",
-                    "price": "2113.92",
-                    "price_percentage_change_24h": -1.213464572845443,
+                    "symbol": "XAUUSDT",
+                    "index_id": "XAU",
+                    "coin_id": null,
+                    "rwa_id": "gold",
+                    "exchange_id": "binance_futures",
+                    "price": "3591.86",
+                    "price_percentage_change_24h": -3.870959116553918,
                     "contract_type": "perpetual",
-                    "index": 2099.55744186,
-                    "basis": -0.19217332857957786,
+                    "index": 3593.49822909,
+                    "basis": -0.045388370100660796,
                     "spread": 0.01,
-                    "funding_rate": 0.005327,
-                    "open_interest": 4563725156.36,
-                    "volume_24h": 7655835901.46112,
-                    "last_traded_at": 1779807818,
+                    "funding_rate": 0.003886,
+                    "open_interest": 506807819.05,
+                    "volume_24h": 4793832682.103766,
+                    "last_traded_at": 1795163454,
                     "expired_at": null
                   }
                 ]
@@ -5240,6 +5743,7 @@
                       "target": "USDT",
                       "coin_id": "zero-gravity",
                       "target_coin_id": "tether",
+                      "rwa_id": null,
                       "trade_url": "https://www.binance.com/en/futures/0GUSDT",
                       "contract_type": "perpetual",
                       "last": 0.473,
@@ -5269,6 +5773,7 @@
                       "target": "USDT",
                       "coin_id": "build-on-bnb",
                       "target_coin_id": "tether",
+                      "rwa_id": null,
                       "trade_url": "https://www.binance.com/en/futures/1000000BOBUSDT",
                       "contract_type": "perpetual",
                       "last": 0.015,
@@ -5290,6 +5795,36 @@
                         "usd": "0.015361118562201823422"
                       },
                       "last_traded": 1779808948,
+                      "expired_at": null
+                    },
+                    {
+                      "symbol": "AAPLUSDT",
+                      "base": "AAPL",
+                      "target": "USDT",
+                      "coin_id": null,
+                      "target_coin_id": "tether",
+                      "rwa_id": "apple",
+                      "trade_url": "https://www.binance.com/en/futures/AAPLUSDT",
+                      "contract_type": "perpetual",
+                      "last": 350.92,
+                      "h24_percentage_change": -0.598,
+                      "index": 350.86093715,
+                      "index_basis_percentage": -0.017,
+                      "bid_ask_spread": 2.84973354992669e-05,
+                      "funding_rate": 0.0,
+                      "open_interest_usd": 51127238.814655185,
+                      "h24_volume": 276243.07,
+                      "converted_volume": {
+                        "btc": "1507.439847349607",
+                        "eth": "53926.42549147525",
+                        "usd": "97197797.07816656"
+                      },
+                      "converted_last": {
+                        "btc": "0.005437359134480062",
+                        "eth": "0.1945134611848482",
+                        "usd": "350.5939760870193"
+                      },
+                      "last_traded": 1794971743,
                       "expired_at": null
                     }
                   ]
@@ -5326,6 +5861,303 @@
                     "name": "Bybit (Futures)"
                   }
                 ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/derivatives/liquidation_heatmap": {
+      "get": {
+        "summary": "Derivatives Liquidation Heatmap",
+        "description": "To query the estimated liquidation heatmap of a USDT perpetual contract, based on its price and open interest",
+        "operationId": "derivatives-liquidation-heatmap",
+        "x-mint": {
+          "href": "/reference/derivatives-liquidation-heatmap"
+        },
+        "parameters": [
+          {
+            "name": "exchange_id",
+            "in": "query",
+            "required": true,
+            "description": "Derivatives exchange ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "binance_futures",
+                "bybit",
+                "gate_futures"
+              ]
+            }
+          },
+          {
+            "name": "coin_id",
+            "in": "query",
+            "required": true,
+            "description": "Coin ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bitcoin",
+                "ethereum",
+                "solana",
+                "binancecoin",
+                "ripple"
+              ]
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "description": "Liquidation model. \nDefault: a",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "required": false,
+            "description": "Time range. \nDefault: 24h",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "12h",
+                "24h",
+                "3d",
+                "7d",
+                "30d"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estimated liquidation heatmap",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DerivativesLiquidationHeatmap"
+                },
+                "example": {
+                  "exchange_id": "binance_futures",
+                  "coin_id": "bitcoin",
+                  "model": "a",
+                  "duration": "24h",
+                  "updated_at": 1797512340050,
+                  "interval_ms": 300000,
+                  "price_levels": [
+                    45901.375,
+                    45950.724,
+                    46000.073
+                  ],
+                  "runs": [
+                    [
+                      1797468300000,
+                      1797510300000,
+                      46000.073,
+                      0.0611
+                    ],
+                    [
+                      1797494100000,
+                      1797510600000,
+                      45901.375,
+                      0.0549
+                    ],
+                    [
+                      1797503100000,
+                      1797505500000,
+                      45950.724,
+                      0.0549
+                    ],
+                    [
+                      1797505500000,
+                      1797505800000,
+                      45950.724,
+                      0.2337
+                    ],
+                    [
+                      1797505800000,
+                      1797506100000,
+                      45950.724,
+                      0.5191
+                    ],
+                    [
+                      1797506100000,
+                      1797507300000,
+                      45950.724,
+                      0.6949
+                    ],
+                    [
+                      1797507300000,
+                      1797509400000,
+                      45950.724,
+                      0.882
+                    ],
+                    [
+                      1797509400000,
+                      1797510600000,
+                      45950.724,
+                      1.0
+                    ],
+                    [
+                      1797510300000,
+                      1797512400000,
+                      46000.073,
+                      0.268
+                    ],
+                    [
+                      1797510600000,
+                      1797512400000,
+                      45950.724,
+                      0.9451
+                    ]
+                  ],
+                  "candles": [
+                    [
+                      1797511800000,
+                      45644.7,
+                      45729.6,
+                      45633.1,
+                      45655.4
+                    ],
+                    [
+                      1797512100000,
+                      45655.4,
+                      45676.3,
+                      45513.3,
+                      45583.6
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/derivatives/liquidation_map": {
+      "get": {
+        "summary": "Derivatives Liquidation Levels",
+        "description": "To query the estimated liquidation levels still open on a USDT perpetual contract, by price, side and leverage",
+        "operationId": "derivatives-liquidation-map",
+        "x-mint": {
+          "href": "/reference/derivatives-liquidation-map"
+        },
+        "parameters": [
+          {
+            "name": "exchange_id",
+            "in": "query",
+            "required": true,
+            "description": "Derivatives exchange ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "binance_futures",
+                "bybit",
+                "gate_futures"
+              ]
+            }
+          },
+          {
+            "name": "coin_id",
+            "in": "query",
+            "required": true,
+            "description": "Coin ID.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bitcoin",
+                "ethereum",
+                "solana",
+                "binancecoin",
+                "ripple"
+              ]
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "description": "Liquidation model. \nDefault: a",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "a",
+                "b"
+              ]
+            }
+          },
+          {
+            "name": "duration",
+            "in": "query",
+            "required": false,
+            "description": "Time range. \nDefault: 24h",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "12h",
+                "24h",
+                "3d",
+                "7d",
+                "30d"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estimated liquidation levels still open",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DerivativesLiquidationMap"
+                },
+                "example": {
+                  "exchange_id": "binance_futures",
+                  "coin_id": "bitcoin",
+                  "model": "a",
+                  "duration": "24h",
+                  "updated_at": 1797512400189,
+                  "current_price": 45587.3,
+                  "levels": [
+                    {
+                      "price": 46000.073,
+                      "side": "short",
+                      "leverage": 25,
+                      "value": 0.0611
+                    },
+                    {
+                      "price": 46000.073,
+                      "side": "short",
+                      "leverage": 100,
+                      "value": 0.2069
+                    },
+                    {
+                      "price": 45950.724,
+                      "side": "short",
+                      "leverage": 100,
+                      "value": 0.9451
+                    },
+                    {
+                      "price": 45506.581,
+                      "side": "long",
+                      "leverage": 100,
+                      "value": 0.7663
+                    },
+                    {
+                      "price": 45457.232,
+                      "side": "long",
+                      "leverage": 100,
+                      "value": 0.1787
+                    }
+                  ]
+                }
               }
             }
           }
@@ -7696,95 +8528,101 @@
                 },
                 "example": {
                   "data": {
-                    "id": "solana_E6RbuozUjZshXH3sRKgCaoXPzfc7EMFiyu4HRxf6ERrH",
+                    "id": "solana_HUN4vy89LqLHWjqt4pLH9rhp5vDUJsAFVA5zhxRo15fV",
                     "type": "pool",
                     "attributes": {
-                      "base_token_price_usd": "0.00006785892126",
-                      "base_token_price_native_currency": "0.000000402213205044735",
-                      "quote_token_price_usd": "166.1681210425",
-                      "quote_token_price_native_currency": "1.0",
-                      "base_token_price_quote_token": "0.000000402213205",
-                      "quote_token_price_base_token": "2486243.58289972",
-                      "address": "E6RbuozUjZshXH3sRKgCaoXPzfc7EMFiyu4HRxf6ERrH",
-                      "name": "WOJAK / SOL",
-                      "pool_name": "WOJAK / SOL",
+                      "base_token_price_usd": "0.0000163982437483064771772377881964738045805120182287899686435405784",
+                      "base_token_price_native_currency": "0.000000266383512920133",
+                      "quote_token_price_usd": "47204.745956774678413613634807487329574849193057920673164875082",
+                      "quote_token_price_native_currency": "766.823950629877",
+                      "base_token_price_quote_token": "0.0000000003473854888",
+                      "quote_token_price_base_token": "2878646438.07662",
+                      "address": "HUN4vy89LqLHWjqt4pLH9rhp5vDUJsAFVA5zhxRo15fV",
+                      "name": "ALPACAS / WBTC",
+                      "pool_name": "ALPACAS / WBTC",
                       "pool_fee_percentage": null,
-                      "pool_created_at": "2025-11-03T00:11:28Z",
-                      "fdv_usd": "67858.2887710887",
-                      "market_cap_usd": "67848.4847322741",
+                      "pool_created_at": "2026-12-07T02:33:12Z",
+                      "fdv_usd": "16398.24375",
+                      "market_cap_usd": null,
                       "price_change_percentage": {
-                        "m5": "0",
-                        "m15": "0",
-                        "m30": "0",
-                        "h1": "0",
-                        "h6": "0",
-                        "h24": "0"
+                        "m5": "21.647",
+                        "m15": "21.349",
+                        "m30": "35.029",
+                        "h1": "167.382",
+                        "h6": "430.329",
+                        "h24": "430.329"
                       },
                       "transactions": {
                         "m5": {
-                          "buys": 0,
-                          "sells": 0,
-                          "buyers": 0,
-                          "sellers": 0
+                          "buys": 99,
+                          "sells": 44,
+                          "buyers": 50,
+                          "sellers": 41,
+                          "unique_traders": 73
                         },
                         "m15": {
-                          "buys": 0,
-                          "sells": 0,
-                          "buyers": 0,
-                          "sellers": 0
+                          "buys": 175,
+                          "sells": 115,
+                          "buyers": 84,
+                          "sellers": 87,
+                          "unique_traders": 126
                         },
                         "m30": {
-                          "buys": 0,
-                          "sells": 0,
-                          "buyers": 0,
-                          "sellers": 0
+                          "buys": 491,
+                          "sells": 328,
+                          "buyers": 222,
+                          "sellers": 200,
+                          "unique_traders": 281
                         },
                         "h1": {
-                          "buys": 0,
-                          "sells": 0,
-                          "buyers": 0,
-                          "sellers": 0
+                          "buys": 2259,
+                          "sells": 1345,
+                          "buyers": 827,
+                          "sellers": 659,
+                          "unique_traders": 858
                         },
                         "h6": {
-                          "buys": 0,
-                          "sells": 0,
-                          "buyers": 0,
-                          "sellers": 0
+                          "buys": 2746,
+                          "sells": 1689,
+                          "buyers": 1018,
+                          "sellers": 821,
+                          "unique_traders": 1040
                         },
                         "h24": {
-                          "buys": 0,
-                          "sells": 0,
-                          "buyers": 0,
-                          "sellers": 0
+                          "buys": 2746,
+                          "sells": 1689,
+                          "buyers": 1018,
+                          "sellers": 821,
+                          "unique_traders": 1040
                         }
                       },
                       "volume_usd": {
-                        "m5": "0.0",
-                        "m15": "0.0",
-                        "m30": "0.0",
-                        "h1": "0.0",
-                        "h6": "0.0",
-                        "h24": "0.0"
+                        "m5": "4517.8236885574",
+                        "m15": "9191.274495674",
+                        "m30": "26238.460991383",
+                        "h1": "118656.428148587",
+                        "h6": "143935.273709626",
+                        "h24": "143935.273709626"
                       },
-                      "reserve_in_usd": "13843.8176",
-                      "locked_liquidity_percentage": null,
+                      "reserve_in_usd": "6838.7966",
+                      "locked_liquidity_percentage": "100.0",
                       "launchpad_details": {
-                        "graduation_percentage": 100.0,
-                        "completed": true,
-                        "completed_at": "2025-11-03T20:41:29.000Z",
-                        "migrated_destination_pool_address": "FDrY5i5kuadZ1ik8gPS26qjj9Rw9mpufXMegGC2HNSP7"
+                        "graduation_percentage": 80.1,
+                        "completed": false,
+                        "completed_at": null,
+                        "migrated_destination_pool_address": null
                       }
                     },
                     "relationships": {
                       "base_token": {
                         "data": {
-                          "id": "solana_8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
+                          "id": "solana_HQxsNzxryyZTCGXeVRqc1udXXYgDRHssk19VZWQBS5pS",
                           "type": "token"
                         }
                       },
                       "quote_token": {
                         "data": {
-                          "id": "solana_So11111111111111111111111111111111111111112",
+                          "id": "solana_3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
                           "type": "token"
                         }
                       },
@@ -9691,40 +10529,46 @@
                         },
                         "transactions": {
                           "m5": {
-                            "buys": 1,
+                            "buys": 0,
                             "sells": 0,
-                            "buyers": 1,
-                            "sellers": 0
+                            "buyers": 0,
+                            "sellers": 0,
+                            "unique_traders": 0
                           },
                           "m15": {
-                            "buys": 2,
+                            "buys": 0,
                             "sells": 0,
-                            "buyers": 2,
-                            "sellers": 0
+                            "buyers": 0,
+                            "sellers": 0,
+                            "unique_traders": 0
                           },
                           "m30": {
-                            "buys": 7,
-                            "sells": 3,
-                            "buyers": 4,
-                            "sellers": 3
+                            "buys": 3,
+                            "sells": 2,
+                            "buyers": 3,
+                            "sellers": 2,
+                            "unique_traders": 5
                           },
                           "h1": {
-                            "buys": 10,
-                            "sells": 3,
-                            "buyers": 7,
-                            "sellers": 3
+                            "buys": 5,
+                            "sells": 2,
+                            "buyers": 5,
+                            "sellers": 2,
+                            "unique_traders": 7
                           },
                           "h6": {
-                            "buys": 90,
-                            "sells": 103,
-                            "buyers": 60,
-                            "sellers": 74
+                            "buys": 46,
+                            "sells": 15,
+                            "buyers": 32,
+                            "sellers": 15,
+                            "unique_traders": 44
                           },
                           "h24": {
-                            "buys": 718,
-                            "sells": 756,
-                            "buyers": 449,
-                            "sellers": 478
+                            "buys": 133,
+                            "sells": 103,
+                            "buyers": 85,
+                            "sellers": 73,
+                            "unique_traders": 136
                           }
                         },
                         "volume_usd": {
@@ -9847,22 +10691,22 @@
                         "decimals": 6,
                         "image_url": "https://coin-images.coingecko.com/coins/images/70552/large/o6zl61yh9k32fu3rimuoe4sxlfeq.?1762469550",
                         "coingecko_coin_id": "wojak-4",
-                        "total_supply": "999846202569505.0",
-                        "normalized_total_supply": "999846202.569505",
-                        "price_usd": "0.002084321639",
-                        "fdv_usd": "2084001.07563142",
-                        "total_reserve_in_usd": "327436.129455492952500291981212035111416063520235345591137965837590196823952",
+                        "total_supply": "999832786327073.0",
+                        "normalized_total_supply": "999832786.327073",
+                        "price_usd": "0.0008651242967",
+                        "fdv_usd": "864979.636085964",
+                        "total_reserve_in_usd": "206750.137458151513013241461489035111416063520235345591137965837590196823952",
                         "volume_usd": {
-                          "h24": "228371.445386436"
+                          "h24": "18298.3207518054"
                         },
-                        "market_cap_usd": "2084001.07563142",
+                        "market_cap_usd": "864979.679058361",
                         "launchpad_details": {
                           "graduation_percentage": 100.0,
                           "completed": true,
                           "completed_at": "2025-11-03T20:41:29.000Z",
                           "migrated_destination_pool_address": "FDrY5i5kuadZ1ik8gPS26qjj9Rw9mpufXMegGC2HNSP7"
                         },
-                        "last_trade_timestamp": "1790731366"
+                        "last_trade_timestamp": "1796614627"
                       },
                       "relationships": {
                         "top_pools": {
@@ -9876,37 +10720,31 @@
                       }
                     },
                     {
-                      "id": "solana_2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
+                      "id": "solana_6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
                       "type": "token",
                       "attributes": {
-                        "address": "2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
-                        "name": "SORACAT",
-                        "symbol": "SORACAT",
+                        "address": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+                        "name": "OFFICIAL TRUMP",
+                        "symbol": "TRUMP",
                         "decimals": 6,
-                        "image_url": "https://assets.geckoterminal.com/o6djbxjg7ne8k1swjpybmdvtu11s",
-                        "coingecko_coin_id": null,
-                        "total_supply": "1000000000000000.0",
-                        "normalized_total_supply": "1000000000.0",
-                        "price_usd": "0.000006746080385",
-                        "fdv_usd": "6746.080385",
-                        "total_reserve_in_usd": "5234.61248798976042147487629165",
+                        "image_url": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
+                        "coingecko_coin_id": "official-trump",
+                        "total_supply": "999998708967352.0",
+                        "normalized_total_supply": "999998708.967352",
+                        "price_usd": "0.7318805702",
+                        "fdv_usd": "731879625.345171",
+                        "total_reserve_in_usd": "4253073.286271758476302205168005154033876331224475978868869756092201117232487523259835424",
                         "volume_usd": {
-                          "h24": "0.0"
+                          "h24": "2685257.22263421"
                         },
-                        "market_cap_usd": null,
-                        "launchpad_details": {
-                          "graduation_percentage": 2.16,
-                          "completed": false,
-                          "completed_at": null,
-                          "migrated_destination_pool_address": null
-                        },
-                        "last_trade_timestamp": "1759502562"
+                        "market_cap_usd": "222395111.220981",
+                        "last_trade_timestamp": "1796615181"
                       },
                       "relationships": {
                         "top_pools": {
                           "data": [
                             {
-                              "id": "solana_7Dyotb31T3wmXzCkVvTERDDz2jvfTCCPmqQJxHHhCXyf",
+                              "id": "solana_3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
                               "type": "pool"
                             }
                           ]
@@ -9919,77 +10757,83 @@
                       "id": "solana_FDrY5i5kuadZ1ik8gPS26qjj9Rw9mpufXMegGC2HNSP7",
                       "type": "pool",
                       "attributes": {
-                        "base_token_price_usd": "0.00208432163894381386606703680527831204429338601827604235720366118",
-                        "base_token_price_native_currency": "0.0000175110138572279",
-                        "base_token_balance": "89863873.280486",
-                        "base_token_liquidity_usd": "187223.02080146729471902188716461872266289504912929439",
-                        "quote_token_price_usd": "119.051570029034831081529305070617751762973057862",
+                        "base_token_price_usd": "0.00086512429669715352208062763658033098939951388083154545258963733",
+                        "base_token_price_native_currency": "0.0000142548820137407",
+                        "base_token_balance": "103307339.749536",
+                        "base_token_liquidity_usd": "90561.2041008459348030181789867904609004530821536718485",
+                        "quote_token_price_usd": "61.470102749586834304397089794926991915338106529",
                         "quote_token_price_native_currency": "1.0",
-                        "quote_token_balance": "1587.664029707",
-                        "quote_token_liquidity_usd": "188895.420198528228227827128157517459557984028",
-                        "base_token_price_quote_token": "0.00001751101386",
-                        "quote_token_price_base_token": "57106.9161473616",
+                        "quote_token_balance": "1469.995635827",
+                        "quote_token_liquidity_usd": "90398.9587991516298324818561491701679370808408",
+                        "base_token_price_quote_token": "0.00001425488201",
+                        "quote_token_price_base_token": "70151.4049036723",
                         "address": "FDrY5i5kuadZ1ik8gPS26qjj9Rw9mpufXMegGC2HNSP7",
                         "name": "WOJAK / SOL",
                         "pool_created_at": "2025-11-03T20:41:29Z",
-                        "fdv_usd": "2084001.0756876",
-                        "market_cap_usd": "2084001.0756876",
+                        "fdv_usd": "864979.63608881",
+                        "market_cap_usd": "864979.679061207",
                         "price_change_percentage": {
                           "m5": "0",
-                          "m15": "-0.185",
-                          "m30": "-1.125",
-                          "h1": "-0.972",
-                          "h6": "-5.011",
-                          "h24": "-16.585"
+                          "m15": "-0.983",
+                          "m30": "-1.343",
+                          "h1": "-1.818",
+                          "h6": "-4.831",
+                          "h24": "-1.765"
                         },
                         "transactions": {
                           "m5": {
                             "buys": 0,
                             "sells": 1,
                             "buyers": 0,
-                            "sellers": 1
+                            "sellers": 1,
+                            "unique_traders": 1
                           },
                           "m15": {
-                            "buys": 0,
-                            "sells": 2,
-                            "buyers": 0,
-                            "sellers": 2
-                          },
-                          "m30": {
-                            "buys": 1,
+                            "buys": 2,
                             "sells": 2,
                             "buyers": 1,
-                            "sellers": 2
+                            "sellers": 2,
+                            "unique_traders": 3
+                          },
+                          "m30": {
+                            "buys": 4,
+                            "sells": 3,
+                            "buyers": 3,
+                            "sellers": 3,
+                            "unique_traders": 6
                           },
                           "h1": {
-                            "buys": 8,
-                            "sells": 5,
-                            "buyers": 5,
-                            "sellers": 5
+                            "buys": 7,
+                            "sells": 4,
+                            "buyers": 6,
+                            "sellers": 4,
+                            "unique_traders": 10
                           },
                           "h6": {
-                            "buys": 90,
-                            "sells": 96,
-                            "buyers": 60,
-                            "sellers": 68
+                            "buys": 48,
+                            "sells": 17,
+                            "buyers": 33,
+                            "sellers": 16,
+                            "unique_traders": 46
                           },
                           "h24": {
-                            "buys": 712,
-                            "sells": 754,
-                            "buyers": 448,
-                            "sellers": 475
+                            "buys": 135,
+                            "sells": 103,
+                            "buyers": 86,
+                            "sellers": 72,
+                            "unique_traders": 136
                           }
                         },
                         "volume_usd": {
-                          "m5": "7.5520152727",
-                          "m15": "35.3316291363",
-                          "m30": "131.035565792",
-                          "h1": "448.6251261241",
-                          "h6": "21366.9631188042",
-                          "h24": "193627.935921759"
+                          "m5": "128.6656110263",
+                          "m15": "177.6162331345",
+                          "m30": "294.6960053477",
+                          "h1": "756.6198786789",
+                          "h6": "6460.1595370579",
+                          "h24": "15814.4051675643"
                         },
-                        "reserve_in_usd": "376118.441",
-                        "last_trade_timestamp": "1790731998"
+                        "reserve_in_usd": "180960.1629",
+                        "last_trade_timestamp": "1796615158"
                       },
                       "relationships": {
                         "base_token": {
@@ -10013,97 +10857,103 @@
                       }
                     },
                     {
-                      "id": "solana_7Dyotb31T3wmXzCkVvTERDDz2jvfTCCPmqQJxHHhCXyf",
+                      "id": "solana_3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
                       "type": "pool",
                       "attributes": {
-                        "base_token_price_usd": "0.000006746080385",
-                        "base_token_price_native_currency": "0.0000000294042292075217",
-                        "base_token_balance": "775948727.097393",
-                        "base_token_liquidity_usd": "5248.9884755507223940299343365554517590694012261684516223803972",
-                        "quote_token_price_usd": "229.4255135152",
-                        "quote_token_price_native_currency": "1.0",
-                        "quote_token_balance": "0.487321883",
-                        "quote_token_liquidity_usd": "112.1111244392582328850588200028936997988529170348984",
-                        "base_token_price_quote_token": "0.00000002940422921",
-                        "quote_token_price_base_token": "34008713.2685048",
-                        "address": "7Dyotb31T3wmXzCkVvTERDDz2jvfTCCPmqQJxHHhCXyf",
-                        "name": "SORACAT / SOL",
-                        "pool_created_at": "2025-10-03T14:42:39Z",
-                        "fdv_usd": "6746.080385",
-                        "market_cap_usd": null,
+                        "base_token_price_usd": "0.73188057022688170728044988394317878060281811414762506854089721",
+                        "base_token_price_native_currency": "0.0118929982200108",
+                        "base_token_balance": "3256475.648569",
+                        "base_token_liquidity_usd": "2383351.9349701288925720246017876582414631150154603548538",
+                        "quote_token_price_usd": "1.0017009413488777232381806583705077243422203966426346175088382",
+                        "quote_token_price_native_currency": "0.0162775567585038",
+                        "quote_token_balance": "726245.157239",
+                        "quote_token_liquidity_usd": "727480.665929869376068659044711022410595097787905634661",
+                        "base_token_price_quote_token": "0.7306377976",
+                        "quote_token_price_base_token": "1.3686672156",
+                        "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+                        "name": "TRUMP / USDC",
+                        "pool_created_at": "2025-01-18T06:53:58Z",
+                        "fdv_usd": "731879625.318289",
+                        "market_cap_usd": "222395111.212813",
                         "price_change_percentage": {
-                          "m5": "0",
-                          "m15": "0",
-                          "m30": "0",
-                          "h1": "0",
-                          "h6": "0",
-                          "h24": "0"
+                          "m5": "0.182",
+                          "m15": "0.098",
+                          "m30": "-0.896",
+                          "h1": "0.103",
+                          "h6": "-1.979",
+                          "h24": "-0.322"
                         },
                         "transactions": {
                           "m5": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 13,
+                            "sells": 3,
+                            "buyers": 5,
+                            "sellers": 3,
+                            "unique_traders": 6
                           },
                           "m15": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 25,
+                            "sells": 22,
+                            "buyers": 14,
+                            "sellers": 13,
+                            "unique_traders": 23
                           },
                           "m30": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 34,
+                            "sells": 65,
+                            "buyers": 18,
+                            "sellers": 19,
+                            "unique_traders": 31
                           },
                           "h1": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 134,
+                            "sells": 123,
+                            "buyers": 30,
+                            "sellers": 28,
+                            "unique_traders": 46
                           },
                           "h6": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 599,
+                            "sells": 622,
+                            "buyers": 92,
+                            "sellers": 95,
+                            "unique_traders": 152
                           },
                           "h24": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 2980,
+                            "sells": 3091,
+                            "buyers": 239,
+                            "sellers": 246,
+                            "unique_traders": 408
                           }
                         },
                         "volume_usd": {
-                          "m5": "0.0",
-                          "m15": "0.0",
-                          "m30": "0.0",
-                          "h1": "0.0",
-                          "h6": "0.0",
-                          "h24": "0.0"
+                          "m5": "3827.8689096369",
+                          "m15": "10316.6311950177",
+                          "m30": "27751.2349353955",
+                          "h1": "75812.8936704565",
+                          "h6": "318259.701201284",
+                          "h24": "1903681.61481248"
                         },
-                        "reserve_in_usd": "5361.0996",
-                        "last_trade_timestamp": "1759502562"
+                        "reserve_in_usd": "3110832.6009",
+                        "last_trade_timestamp": "1796615373"
                       },
                       "relationships": {
                         "base_token": {
                           "data": {
-                            "id": "solana_2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
+                            "id": "solana_6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
                             "type": "token"
                           }
                         },
                         "quote_token": {
                           "data": {
-                            "id": "solana_So11111111111111111111111111111111111111112",
+                            "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
                             "type": "token"
                           }
                         },
                         "dex": {
                           "data": {
-                            "id": "pump-fun",
+                            "id": "meteora",
                             "type": "dex"
                           }
                         }
@@ -11532,6 +12382,93 @@
         }
       }
     },
+    "/onchain/networks/{network}/stats_chart": {
+      "get": {
+        "summary": "DEX Stats Chart by Network",
+        "description": "To get the daily DEX volume, transactions, unique traders and active DEX count based on the provided network",
+        "operationId": "dex-stats-chart-network",
+        "x-mint": {
+          "href": "/reference/dex-stats-chart-network"
+        },
+        "parameters": [
+          {
+            "name": "network",
+            "in": "path",
+            "required": true,
+            "description": "Network ID. \n*refers to [supported networks](/reference/dex-stats-chart-network#supported-networks).",
+            "schema": {
+              "type": "string",
+              "default": "solana"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Data up to number of days ago, including today. \nDefault value: 30 \nValid values: 1...365",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": false,
+            "description": "Data interval. \nDefault value: daily",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "daily"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Daily DEX stats of a network",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkStatsChart"
+                },
+                "example": {
+                  "data": {
+                    "id": "solana",
+                    "type": "network_stats_chart",
+                    "attributes": {
+                      "last_updated_at": "2026-12-16T08:05:00Z",
+                      "buckets": [
+                        {
+                          "timestamp": "2026-12-14T00:00:00Z",
+                          "volume_usd": "2076625649.38",
+                          "tx_count": 30321444,
+                          "unique_traders": 778522,
+                          "active_dexes_count": 31
+                        },
+                        {
+                          "timestamp": "2026-12-15T00:00:00Z",
+                          "volume_usd": "1992284773.52",
+                          "tx_count": 29949467,
+                          "unique_traders": 744804,
+                          "active_dexes_count": 34
+                        },
+                        {
+                          "timestamp": "2026-12-16T00:00:00Z",
+                          "volume_usd": "614778360.87",
+                          "tx_count": 9389489,
+                          "unique_traders": 377943,
+                          "active_dexes_count": 29
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/onchain/networks/{network}/pools/{pool_address}/trades": {
       "get": {
         "summary": "Trades by Pool Address",
@@ -12849,6 +13786,104 @@
         }
       }
     },
+    "/onchain/wallets/{address}/pnl_chart": {
+      "get": {
+        "summary": "PnL Chart by Wallet Address",
+        "description": "To query the daily realized PnL of a wallet address across networks",
+        "operationId": "wallet-pnl-chart",
+        "x-mint": {
+          "href": "/reference/wallet-pnl-chart"
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "description": "Wallet address.",
+            "schema": {
+              "type": "string",
+              "default": "0x33531a44c2496606c50b46d90d5b334e10e7a119"
+            }
+          },
+          {
+            "name": "networks",
+            "in": "query",
+            "required": true,
+            "description": "Query PnL by networks, comma-separated if more than one. \n*refers to [supported networks](/reference/wallet-pnl-chart#supported-networks).",
+            "schema": {
+              "type": "string",
+              "default": "eth,base"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "Data up to number of days ago, including today. \nDefault value: 30 \nValid values: 1...365",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "interval",
+            "in": "query",
+            "required": false,
+            "description": "Data interval. \nDefault value: daily",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "daily"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Wallet PnL chart data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WalletPnlChart"
+                },
+                "example": {
+                  "data": {
+                    "id": "0x33531a44c2496606c50b46d90d5b334e10e7a119",
+                    "type": "wallet_pnl_chart",
+                    "attributes": {
+                      "wallet_address": "0x33531a44c2496606c50b46d90d5b334e10e7a119",
+                      "last_updated_at": "2026-12-17T09:59:47Z",
+                      "buckets": [
+                        {
+                          "timestamp": "2026-12-15T00:00:00Z",
+                          "realized_pnl_usd": "192.54123814",
+                          "cumulative_realized_pnl_usd": "192.54123814",
+                          "trade_count": 2,
+                          "volume_usd": "221.04663814"
+                        },
+                        {
+                          "timestamp": "2026-12-16T00:00:00Z",
+                          "realized_pnl_usd": "424.21115446",
+                          "cumulative_realized_pnl_usd": "616.7523926",
+                          "trade_count": 8,
+                          "volume_usd": "946.09820484"
+                        },
+                        {
+                          "timestamp": "2026-12-17T00:00:00Z",
+                          "realized_pnl_usd": "6521.28127224",
+                          "cumulative_realized_pnl_usd": "7138.03366484",
+                          "trade_count": 3,
+                          "volume_usd": "6551.6753903"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/onchain/categories": {
       "get": {
         "summary": "Categories List",
@@ -13560,123 +14595,129 @@
                 "example": {
                   "data": [
                     {
-                      "id": "solana_E6RbuozUjZshXH3sRKgCaoXPzfc7EMFiyu4HRxf6ERrH",
+                      "id": "solana_HUN4vy89LqLHWjqt4pLH9rhp5vDUJsAFVA5zhxRo15fV",
                       "type": "pool",
                       "attributes": {
-                        "base_token_price_usd": "0.00006785892126",
-                        "base_token_price_native_currency": "0.000000402213205044735",
-                        "base_token_balance": "1716982.45439",
-                        "base_token_liquidity_usd": "112.4827161348525458017941976304612125873344",
-                        "quote_token_price_usd": "166.1681210425",
-                        "quote_token_price_native_currency": "1.0",
-                        "quote_token_balance": "84.304187317",
-                        "quote_token_liquidity_usd": "13731.33488386283090412937487797736",
-                        "base_token_price_quote_token": "0.000000402213205",
-                        "quote_token_price_base_token": "2486243.58289972",
-                        "address": "E6RbuozUjZshXH3sRKgCaoXPzfc7EMFiyu4HRxf6ERrH",
-                        "name": "WOJAK / SOL",
-                        "pool_name": "WOJAK / SOL",
+                        "base_token_price_usd": "0.0000163982437483064771772377881964738045805120182287899686435405784",
+                        "base_token_price_native_currency": "0.000000266383512920133",
+                        "base_token_balance": "157792865.416834",
+                        "base_token_liquidity_usd": "2587.745741666458209584270471331388529760681017671165",
+                        "quote_token_price_usd": "47204.745956774678413613634807487329574849193057920673164875082",
+                        "quote_token_price_native_currency": "766.823950629877",
+                        "quote_token_balance": "0.09004793",
+                        "quote_token_liquidity_usd": "4251.0508583343191887296879299798920459019124812043936",
+                        "base_token_price_quote_token": "0.0000000003473854888",
+                        "quote_token_price_base_token": "2878646438.07662",
+                        "address": "HUN4vy89LqLHWjqt4pLH9rhp5vDUJsAFVA5zhxRo15fV",
+                        "name": "ALPACAS / WBTC",
+                        "pool_name": "ALPACAS / WBTC",
                         "pool_fee_percentage": null,
-                        "pool_created_at": "2025-11-03T00:11:28Z",
-                        "fdv_usd": "67858.2887710887",
-                        "market_cap_usd": "67848.4847322741",
+                        "pool_created_at": "2026-12-07T02:33:12Z",
+                        "fdv_usd": "16398.24375",
+                        "market_cap_usd": null,
                         "price_change_percentage": {
-                          "m5": "0",
-                          "m15": "0",
-                          "m30": "0",
-                          "h1": "0",
-                          "h6": "0",
-                          "h24": "0"
+                          "m5": "21.647",
+                          "m15": "21.349",
+                          "m30": "35.029",
+                          "h1": "167.382",
+                          "h6": "430.329",
+                          "h24": "430.329"
                         },
                         "transactions": {
                           "m5": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 99,
+                            "sells": 44,
+                            "buyers": 50,
+                            "sellers": 41,
+                            "unique_traders": 73
                           },
                           "m15": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 175,
+                            "sells": 115,
+                            "buyers": 84,
+                            "sellers": 87,
+                            "unique_traders": 126
                           },
                           "m30": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 491,
+                            "sells": 328,
+                            "buyers": 222,
+                            "sellers": 200,
+                            "unique_traders": 281
                           },
                           "h1": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 2259,
+                            "sells": 1345,
+                            "buyers": 827,
+                            "sellers": 659,
+                            "unique_traders": 858
                           },
                           "h6": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 2746,
+                            "sells": 1689,
+                            "buyers": 1018,
+                            "sellers": 821,
+                            "unique_traders": 1040
                           },
                           "h24": {
-                            "buys": 0,
-                            "sells": 0,
-                            "buyers": 0,
-                            "sellers": 0
+                            "buys": 2746,
+                            "sells": 1689,
+                            "buyers": 1018,
+                            "sellers": 821,
+                            "unique_traders": 1040
                           }
                         },
                         "volume_usd": {
-                          "m5": "0.0",
-                          "m15": "0.0",
-                          "m30": "0.0",
-                          "h1": "0.0",
-                          "h6": "0.0",
-                          "h24": "0.0"
+                          "m5": "4517.8236885574",
+                          "m15": "9191.274495674",
+                          "m30": "26238.460991383",
+                          "h1": "118656.428148587",
+                          "h6": "143935.273709626",
+                          "h24": "143935.273709626"
                         },
                         "net_buy_volume_usd": {
-                          "m5": "0.0",
-                          "m15": "0.0",
-                          "m30": "0.0",
-                          "h1": "0.0",
-                          "h6": "0.0",
-                          "h24": "0.0"
+                          "m5": "666.6781666476",
+                          "m15": "650.5689570938",
+                          "m30": "987.9542642492",
+                          "h1": "2837.3237248475",
+                          "h6": "4293.2769461035",
+                          "h24": "4293.2769461035"
                         },
                         "buy_volume_usd": {
-                          "m5": "0.0",
-                          "m15": "0.0",
-                          "m30": "0.0",
-                          "h1": "0.0",
-                          "h6": "0.0",
-                          "h24": "0.0"
+                          "m5": "2592.2509276025",
+                          "m15": "4920.9217263839",
+                          "m30": "13613.2076278161",
+                          "h1": "60746.8759367171",
+                          "h6": "74114.2753278647",
+                          "h24": "74114.2753278647"
                         },
                         "sell_volume_usd": {
-                          "m5": "0.0",
-                          "m15": "0.0",
-                          "m30": "0.0",
-                          "h1": "0.0",
-                          "h6": "0.0",
-                          "h24": "0.0"
+                          "m5": "1925.5727609549",
+                          "m15": "4270.3527692901",
+                          "m30": "12625.2533635669",
+                          "h1": "57909.5522118696",
+                          "h6": "69820.9983817612",
+                          "h24": "69820.9983817612"
                         },
-                        "reserve_in_usd": "13843.8176",
-                        "locked_liquidity_percentage": null,
+                        "reserve_in_usd": "6838.7966",
+                        "locked_liquidity_percentage": "100.0",
                         "launchpad_details": {
-                          "graduation_percentage": 100.0,
-                          "completed": true,
-                          "completed_at": "2025-11-03T20:41:29.000Z",
-                          "migrated_destination_pool_address": "FDrY5i5kuadZ1ik8gPS26qjj9Rw9mpufXMegGC2HNSP7"
+                          "graduation_percentage": 80.1,
+                          "completed": false,
+                          "completed_at": null,
+                          "migrated_destination_pool_address": null
                         }
                       },
                       "relationships": {
                         "base_token": {
                           "data": {
-                            "id": "solana_8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
+                            "id": "solana_HQxsNzxryyZTCGXeVRqc1udXXYgDRHssk19VZWQBS5pS",
                             "type": "token"
                           }
                         },
                         "quote_token": {
                           "data": {
-                            "id": "solana_So11111111111111111111111111111111111111112",
+                            "id": "solana_3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
                             "type": "token"
                           }
                         },
@@ -13692,102 +14733,108 @@
                       "id": "solana_5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
                       "type": "pool",
                       "attributes": {
-                        "base_token_price_usd": "0.00000373387120582149930598911545945444530201826081",
-                        "base_token_price_native_currency": "0.0000000314001994769456",
-                        "base_token_balance": "74575800617.6894",
-                        "base_token_liquidity_usd": "279090.6252750916369084859895287442940709577512786812749",
-                        "quote_token_price_usd": "118.918433400965066763549895423",
+                        "base_token_price_usd": "0.0000019120431626705683628861304251098296578249971",
+                        "base_token_price_native_currency": "0.0000000311887953512213",
+                        "base_token_balance": "67622830148.4001",
+                        "base_token_liquidity_usd": "129661.3777748570583264266426293928398971781619777748704",
+                        "quote_token_price_usd": "61.29165924223452236230368401",
                         "quote_token_price_native_currency": "1.0",
-                        "quote_token_balance": "1225.627745771",
-                        "quote_token_liquidity_usd": "146074.1948249083692026119455827287906235410158",
-                        "base_token_price_quote_token": "0.00000003140019948",
-                        "quote_token_price_base_token": "31846931.441764",
+                        "quote_token_balance": "946.833877215",
+                        "quote_token_liquidity_usd": "58209.3134251397824054123661892226178918554464",
+                        "base_token_price_quote_token": "0.00000003118879535",
+                        "quote_token_price_base_token": "32062796.5504555",
                         "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
                         "name": "Bonk / SOL",
                         "pool_name": "Bonk / SOL",
                         "pool_fee_percentage": null,
-                        "pool_created_at": "2023-07-05T14:41:09Z",
-                        "fdv_usd": "328559674.843403",
-                        "market_cap_usd": "328559674.843402",
+                        "pool_created_at": "2026-05-01T00:00:04Z",
+                        "fdv_usd": "168248828.09765",
+                        "market_cap_usd": "168248828.097649",
                         "price_change_percentage": {
-                          "m5": "-0.102",
-                          "m15": "-0.556",
-                          "m30": "0.969",
-                          "h1": "1.796",
-                          "h6": "0.518",
-                          "h24": "10.512"
+                          "m5": "0.074",
+                          "m15": "0.213",
+                          "m30": "-0.236",
+                          "h1": "0.397",
+                          "h6": "2.37",
+                          "h24": "8.441"
                         },
                         "transactions": {
                           "m5": {
-                            "buys": 2,
-                            "sells": 19,
-                            "buyers": 2,
-                            "sellers": 17
+                            "buys": 3,
+                            "sells": 30,
+                            "buyers": 1,
+                            "sellers": 23,
+                            "unique_traders": 24
                           },
                           "m15": {
-                            "buys": 40,
-                            "sells": 120,
-                            "buyers": 23,
-                            "sellers": 64
+                            "buys": 36,
+                            "sells": 110,
+                            "buyers": 18,
+                            "sellers": 68,
+                            "unique_traders": 81
                           },
                           "m30": {
-                            "buys": 112,
-                            "sells": 348,
-                            "buyers": 35,
-                            "sellers": 118
+                            "buys": 97,
+                            "sells": 193,
+                            "buyers": 38,
+                            "sellers": 109,
+                            "unique_traders": 128
                           },
                           "h1": {
-                            "buys": 232,
-                            "sells": 563,
-                            "buyers": 59,
-                            "sellers": 182
+                            "buys": 221,
+                            "sells": 324,
+                            "buyers": 74,
+                            "sellers": 142,
+                            "unique_traders": 185
                           },
                           "h6": {
-                            "buys": 1694,
-                            "sells": 2048,
-                            "buyers": 523,
-                            "sellers": 761
+                            "buys": 1009,
+                            "sells": 1705,
+                            "buyers": 240,
+                            "sellers": 493,
+                            "unique_traders": 645
                           },
                           "h24": {
-                            "buys": 10406,
-                            "sells": 12475,
-                            "buyers": 2051,
-                            "sellers": 2717
+                            "buys": 4852,
+                            "sells": 6958,
+                            "buyers": 975,
+                            "sellers": 1389,
+                            "unique_traders": 2111
                           }
                         },
                         "volume_usd": {
-                          "m5": "898.7386475827",
-                          "m15": "6335.891732359",
-                          "m30": "17308.6495362377",
-                          "h1": "28716.9843463603",
-                          "h6": "162171.587115052",
-                          "h24": "1198448.83285705"
+                          "m5": "402.9254783249",
+                          "m15": "2444.5045098825",
+                          "m30": "5544.1680259377",
+                          "h1": "10942.5644326122",
+                          "h6": "48971.8271067755",
+                          "h24": "213620.898325281"
                         },
                         "net_buy_volume_usd": {
-                          "m5": "-90.8438050183",
-                          "m15": "-1201.5441254113",
-                          "m30": "4283.791512253",
-                          "h1": "9661.9962903805",
-                          "h6": "3630.6500896265",
-                          "h24": "35605.434484744"
+                          "m5": "-29.8046561163",
+                          "m15": "238.8563728475",
+                          "m30": "652.0293022659",
+                          "h1": "1680.2525916646",
+                          "h6": "5802.9990288848",
+                          "h24": "7175.924772713"
                         },
                         "buy_volume_usd": {
-                          "m5": "403.9474212822",
-                          "m15": "2567.1738034739",
-                          "m30": "10796.2205242453",
-                          "h1": "19189.4903183704",
-                          "h6": "82901.1186023391",
-                          "h24": "617027.133670897"
+                          "m5": "186.5604111043",
+                          "m15": "1341.680441365",
+                          "m30": "3098.0986641018",
+                          "h1": "6311.4085121384",
+                          "h6": "27387.4130678302",
+                          "h24": "110398.411548997"
                         },
                         "sell_volume_usd": {
-                          "m5": "494.7912263005",
-                          "m15": "3768.7179288852",
-                          "m30": "6512.4290119923",
-                          "h1": "9527.4940279899",
-                          "h6": "79270.4685127126",
-                          "h24": "581421.699186153"
+                          "m5": "216.3650672206",
+                          "m15": "1102.8240685175",
+                          "m30": "2446.0693618359",
+                          "h1": "4631.1559204738",
+                          "h6": "21584.4140389454",
+                          "h24": "103222.486776284"
                         },
-                        "reserve_in_usd": "425164.8201",
+                        "reserve_in_usd": "187870.6912",
                         "locked_liquidity_percentage": "0.0"
                       },
                       "relationships": {
@@ -13814,27 +14861,27 @@
                   ],
                   "included": [
                     {
-                      "id": "solana_8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
+                      "id": "solana_HQxsNzxryyZTCGXeVRqc1udXXYgDRHssk19VZWQBS5pS",
                       "type": "token",
                       "attributes": {
-                        "address": "8J69rbLTzWWgUJziFY8jeu5tDwEPBwUz4pKBMr5rpump",
-                        "name": "Wojak",
-                        "symbol": "WOJAK",
+                        "address": "HQxsNzxryyZTCGXeVRqc1udXXYgDRHssk19VZWQBS5pS",
+                        "name": "Do Alpacas Really Wear Socks?",
+                        "symbol": "ALPACAS",
                         "decimals": 6,
-                        "image_url": "https://coin-images.coingecko.com/coins/images/70552/large/o6zl61yh9k32fu3rimuoe4sxlfeq.?1762469550",
-                        "coingecko_coin_id": "wojak-4"
+                        "image_url": "https://assets.geckoterminal.com/g8lgeyjyfnfh43hj18yg75rjy36s",
+                        "coingecko_coin_id": null
                       }
                     },
                     {
-                      "id": "solana_So11111111111111111111111111111111111111112",
+                      "id": "solana_3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
                       "type": "token",
                       "attributes": {
-                        "address": "So11111111111111111111111111111111111111112",
-                        "name": "Wrapped SOL",
-                        "symbol": "SOL",
-                        "decimals": 9,
-                        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
-                        "coingecko_coin_id": "wrapped-solana"
+                        "address": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+                        "name": "Wrapped BTC (Wormhole)",
+                        "symbol": "WBTC",
+                        "decimals": 8,
+                        "image_url": "https://coin-images.coingecko.com/coins/images/23004/large/WBTC_wh_small.png?1696522299",
+                        "coingecko_coin_id": "wrapped-btc-wormhole"
                       }
                     },
                     {
@@ -13854,6 +14901,18 @@
                         "decimals": 5,
                         "image_url": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
                         "coingecko_coin_id": "bonk"
+                      }
+                    },
+                    {
+                      "id": "solana_So11111111111111111111111111111111111111112",
+                      "type": "token",
+                      "attributes": {
+                        "address": "So11111111111111111111111111111111111111112",
+                        "name": "Wrapped SOL",
+                        "symbol": "SOL",
+                        "decimals": 9,
+                        "image_url": "https://coin-images.coingecko.com/coins/images/21629/large/solana.jpg?1696520989",
+                        "coingecko_coin_id": "wrapped-solana"
                       }
                     },
                     {
@@ -16847,6 +17906,7 @@
         "type": "object",
         "required": [
           "coins",
+          "rwas",
           "exchanges",
           "icos",
           "categories",
@@ -16895,6 +17955,41 @@
                 "large": {
                   "type": "string",
                   "description": "Coin large image URL"
+                }
+              }
+            }
+          },
+          "rwas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "symbol",
+                "asset_type"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "RWA ID"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "RWA name"
+                },
+                "symbol": {
+                  "type": "string",
+                  "description": "RWA symbol"
+                },
+                "asset_type": {
+                  "type": "string",
+                  "enum": [
+                    "stock",
+                    "commodity",
+                    "etf"
+                  ],
+                  "description": "RWA asset type"
                 }
               }
             }
@@ -17682,6 +18777,9 @@
             "market",
             "symbol",
             "index_id",
+            "coin_id",
+            "rwa_id",
+            "exchange_id",
             "price",
             "price_percentage_change_24h",
             "contract_type",
@@ -17705,7 +18803,21 @@
             },
             "index_id": {
               "type": "string",
-              "description": "Derivative underlying asset"
+              "description": "Identifier of the derivative's underlying index"
+            },
+            "coin_id": {
+              "type": "string",
+              "nullable": true,
+              "description": "Derivative underlying asset coin ID"
+            },
+            "rwa_id": {
+              "type": "string",
+              "nullable": true,
+              "description": "Derivative underlying asset RWA ID"
+            },
+            "exchange_id": {
+              "type": "string",
+              "description": "Derivative exchange ID"
             },
             "price": {
               "type": "string",
@@ -17824,6 +18936,7 @@
                 "target",
                 "coin_id",
                 "target_coin_id",
+                "rwa_id",
                 "trade_url",
                 "contract_type",
                 "last",
@@ -17854,11 +18967,17 @@
                 },
                 "coin_id": {
                   "type": "string",
+                  "nullable": true,
                   "description": "Derivative base asset coin ID"
                 },
                 "target_coin_id": {
                   "type": "string",
                   "description": "Derivative target asset coin ID"
+                },
+                "rwa_id": {
+                  "type": "string",
+                  "nullable": true,
+                  "description": "Derivative reference asset RWA ID"
                 },
                 "trade_url": {
                   "type": "string",
@@ -20000,6 +21119,11 @@
                       },
                       "sellers": {
                         "type": "integer"
+                      },
+                      "unique_traders": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Number of unique wallets that bought or sold within the timeframe"
                       }
                     }
                   },
@@ -20017,6 +21141,11 @@
                       },
                       "sellers": {
                         "type": "integer"
+                      },
+                      "unique_traders": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Number of unique wallets that bought or sold within the timeframe"
                       }
                     }
                   },
@@ -20034,6 +21163,11 @@
                       },
                       "sellers": {
                         "type": "integer"
+                      },
+                      "unique_traders": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Number of unique wallets that bought or sold within the timeframe"
                       }
                     }
                   },
@@ -20051,6 +21185,11 @@
                       },
                       "sellers": {
                         "type": "integer"
+                      },
+                      "unique_traders": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Number of unique wallets that bought or sold within the timeframe"
                       }
                     }
                   },
@@ -20068,6 +21207,11 @@
                       },
                       "sellers": {
                         "type": "integer"
+                      },
+                      "unique_traders": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Number of unique wallets that bought or sold within the timeframe"
                       }
                     }
                   },
@@ -20085,6 +21229,11 @@
                       },
                       "sellers": {
                         "type": "integer"
+                      },
+                      "unique_traders": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Number of unique wallets that bought or sold within the timeframe"
                       }
                     }
                   }
@@ -20313,7 +21462,8 @@
                       "type": "string"
                     },
                     "coingecko_coin_id": {
-                      "type": "string"
+                      "type": "string",
+                      "nullable": true
                     }
                   }
                 }
@@ -20365,7 +21515,8 @@
                       "type": "string"
                     },
                     "coingecko_coin_id": {
-                      "type": "string"
+                      "type": "string",
+                      "nullable": true
                     }
                   }
                 }
@@ -22530,6 +23681,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -22547,6 +23703,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -22564,6 +23725,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -22581,6 +23747,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -22598,6 +23769,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -22615,6 +23791,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         }
@@ -23126,6 +24307,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -23143,6 +24329,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -23160,6 +24351,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -23177,6 +24373,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -23194,6 +24395,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         },
@@ -23211,6 +24417,11 @@
                             },
                             "sellers": {
                               "type": "integer"
+                            },
+                            "unique_traders": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Number of unique wallets that bought or sold within the timeframe"
                             }
                           }
                         }
@@ -25983,6 +27194,566 @@
                 "rwa"
               ],
               "description": "Underlying asset type"
+            }
+          }
+        }
+      },
+      "CoinsMegafilter": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "symbol",
+            "name",
+            "image",
+            "current_price",
+            "market_cap",
+            "market_cap_rank",
+            "fully_diluted_valuation",
+            "total_volume",
+            "high_24h",
+            "low_24h",
+            "price_change_24h",
+            "price_change_percentage_24h",
+            "market_cap_change_24h",
+            "market_cap_change_percentage_24h",
+            "circulating_supply",
+            "total_supply",
+            "max_supply",
+            "ath",
+            "ath_change_percentage",
+            "ath_date",
+            "atl",
+            "atl_change_percentage",
+            "atl_date",
+            "roi",
+            "last_updated",
+            "market_cap_fdv_ratio"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Coin ID"
+            },
+            "symbol": {
+              "type": "string",
+              "description": "Coin symbol"
+            },
+            "name": {
+              "type": "string",
+              "description": "Coin name"
+            },
+            "image": {
+              "type": "string",
+              "description": "Coin image URL"
+            },
+            "current_price": {
+              "type": "number",
+              "nullable": true,
+              "description": "Current price in target currency"
+            },
+            "market_cap": {
+              "type": "number",
+              "nullable": true,
+              "description": "Market cap in target currency"
+            },
+            "market_cap_rank": {
+              "type": "integer",
+              "nullable": true,
+              "description": "Market cap rank"
+            },
+            "fully_diluted_valuation": {
+              "type": "number",
+              "nullable": true,
+              "description": "Fully diluted valuation in target currency"
+            },
+            "total_volume": {
+              "type": "number",
+              "nullable": true,
+              "description": "Total trading volume in target currency"
+            },
+            "high_24h": {
+              "type": "number",
+              "nullable": true,
+              "description": "24-hour price high in target currency"
+            },
+            "low_24h": {
+              "type": "number",
+              "nullable": true,
+              "description": "24-hour price low in target currency"
+            },
+            "price_change_24h": {
+              "type": "number",
+              "nullable": true,
+              "description": "24-hour price change in target currency"
+            },
+            "price_change_percentage_24h": {
+              "type": "number",
+              "nullable": true,
+              "description": "24-hour price change percentage"
+            },
+            "market_cap_change_24h": {
+              "type": "number",
+              "nullable": true,
+              "description": "24-hour market cap change in target currency"
+            },
+            "market_cap_change_percentage_24h": {
+              "type": "number",
+              "nullable": true,
+              "description": "24-hour market cap change percentage"
+            },
+            "circulating_supply": {
+              "type": "number",
+              "nullable": true,
+              "description": "Circulating supply"
+            },
+            "total_supply": {
+              "type": "number",
+              "nullable": true,
+              "description": "Total supply"
+            },
+            "max_supply": {
+              "type": "number",
+              "nullable": true,
+              "description": "Max supply"
+            },
+            "ath": {
+              "type": "number",
+              "nullable": true,
+              "description": "All-time high price in target currency"
+            },
+            "ath_change_percentage": {
+              "type": "number",
+              "nullable": true,
+              "description": "All-time high change percentage"
+            },
+            "ath_date": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true,
+              "description": "All-time high date"
+            },
+            "atl": {
+              "type": "number",
+              "nullable": true,
+              "description": "All-time low price in target currency"
+            },
+            "atl_change_percentage": {
+              "type": "number",
+              "nullable": true,
+              "description": "All-time low change percentage"
+            },
+            "atl_date": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true,
+              "description": "All-time low date"
+            },
+            "roi": {
+              "type": "object",
+              "nullable": true,
+              "description": "Return on investment data",
+              "properties": {
+                "times": {
+                  "type": "number",
+                  "description": "ROI multiplier"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "ROI currency"
+                },
+                "percentage": {
+                  "type": "number",
+                  "description": "ROI percentage"
+                }
+              }
+            },
+            "last_updated": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Last updated timestamp"
+            },
+            "market_cap_fdv_ratio": {
+              "type": "number",
+              "nullable": true,
+              "description": "Market cap to fully diluted valuation ratio"
+            },
+            "market_cap_rank_with_rehypothecated": {
+              "type": "integer",
+              "nullable": true,
+              "description": "Market cap rank including rehypothecated tokens"
+            },
+            "sparkline_in_7d": {
+              "type": "object",
+              "description": "Sparkline price data for the last 7 days",
+              "properties": {
+                "price": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "Array of price values"
+                }
+              }
+            },
+            "price_change_percentage_1h_in_currency": {
+              "type": "number",
+              "nullable": true,
+              "description": "1-hour price change percentage in target currency"
+            },
+            "price_change_percentage_24h_in_currency": {
+              "type": "number",
+              "nullable": true,
+              "description": "24-hour price change percentage in target currency"
+            },
+            "price_change_percentage_7d_in_currency": {
+              "type": "number",
+              "nullable": true,
+              "description": "7-day price change percentage in target currency"
+            },
+            "price_change_percentage_14d_in_currency": {
+              "type": "number",
+              "nullable": true,
+              "description": "14-day price change percentage in target currency"
+            },
+            "price_change_percentage_30d_in_currency": {
+              "type": "number",
+              "nullable": true,
+              "description": "30-day price change percentage in target currency"
+            },
+            "price_change_percentage_200d_in_currency": {
+              "type": "number",
+              "nullable": true,
+              "description": "200-day price change percentage in target currency"
+            },
+            "price_change_percentage_1y_in_currency": {
+              "type": "number",
+              "nullable": true,
+              "description": "1-year price change percentage in target currency"
+            }
+          }
+        }
+      },
+      "NetworkStatsChart": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Network ID"
+              },
+              "type": {
+                "type": "string",
+                "description": "Resource type"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "last_updated_at",
+                  "buckets"
+                ],
+                "properties": {
+                  "last_updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Last recomputed time of the latest daily bucket"
+                  },
+                  "buckets": {
+                    "type": "array",
+                    "description": "Daily DEX stats, oldest first",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "timestamp",
+                        "volume_usd",
+                        "tx_count",
+                        "unique_traders",
+                        "active_dexes_count"
+                      ],
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Start of the UTC day"
+                        },
+                        "volume_usd": {
+                          "type": "string",
+                          "description": "DEX volume in USD"
+                        },
+                        "tx_count": {
+                          "type": "integer",
+                          "description": "Number of swaps (buys and sells)"
+                        },
+                        "unique_traders": {
+                          "type": "integer",
+                          "description": "Number of unique wallets that swapped"
+                        },
+                        "active_dexes_count": {
+                          "type": "integer",
+                          "description": "Number of DEXes with at least one swap"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "WalletPnlChart": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Wallet address"
+              },
+              "type": {
+                "type": "string",
+                "description": "Response type"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "wallet_address",
+                  "last_updated_at",
+                  "buckets"
+                ],
+                "properties": {
+                  "wallet_address": {
+                    "type": "string",
+                    "description": "Wallet address queried"
+                  },
+                  "last_updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Last updated time, from the least recently updated requested network. Today's bucket includes trades up to this time"
+                  },
+                  "buckets": {
+                    "type": "array",
+                    "description": "Daily realized PnL and trading activity, oldest first",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "timestamp",
+                        "realized_pnl_usd",
+                        "cumulative_realized_pnl_usd",
+                        "trade_count",
+                        "volume_usd"
+                      ],
+                      "properties": {
+                        "timestamp": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Start of the UTC day"
+                        },
+                        "realized_pnl_usd": {
+                          "type": "string",
+                          "description": "Realized PnL in USD from sells on this day, across the requested networks"
+                        },
+                        "cumulative_realized_pnl_usd": {
+                          "type": "string",
+                          "description": "All-time realized PnL in USD up to and including this day, across the requested networks"
+                        },
+                        "trade_count": {
+                          "type": "integer",
+                          "description": "Number of swaps (buys and sells) by the wallet on this day"
+                        },
+                        "volume_usd": {
+                          "type": "string",
+                          "description": "Volume of those swaps in USD"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "DerivativesLiquidationHeatmap": {
+        "type": "object",
+        "required": [
+          "exchange_id",
+          "coin_id",
+          "model",
+          "duration",
+          "updated_at",
+          "interval_ms",
+          "price_levels",
+          "runs",
+          "candles"
+        ],
+        "properties": {
+          "exchange_id": {
+            "type": "string",
+            "description": "Derivatives exchange ID"
+          },
+          "coin_id": {
+            "type": "string",
+            "description": "Coin ID"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b"
+            ],
+            "description": "Liquidation model"
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "12h",
+              "24h",
+              "3d",
+              "7d",
+              "30d"
+            ],
+            "description": "Time range"
+          },
+          "updated_at": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Time the exchange data runs up to, UNIX timestamp in milliseconds"
+          },
+          "interval_ms": {
+            "type": "integer",
+            "description": "Width of each time column in milliseconds"
+          },
+          "price_levels": {
+            "type": "array",
+            "description": "Middle price of each price level in USDT, lowest first",
+            "items": {
+              "type": "number"
+            }
+          },
+          "runs": {
+            "type": "array",
+            "description": "Estimated liquidations as [from_ms, to_ms, price, value] runs: from_ms and to_ms are when the run starts and ends, UNIX timestamps in milliseconds; price is one of price_levels; value runs from 0 to 1 relative to the largest value. Each run covers neighbouring columns where the value stays the same. Empty cells are left out",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "candles": {
+            "type": "array",
+            "description": "Price candles as [timestamp, open, high, low, close], one per column. timestamp is the column's start time, UNIX timestamp in milliseconds",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "DerivativesLiquidationMap": {
+        "type": "object",
+        "required": [
+          "exchange_id",
+          "coin_id",
+          "model",
+          "duration",
+          "updated_at",
+          "current_price",
+          "levels"
+        ],
+        "properties": {
+          "exchange_id": {
+            "type": "string",
+            "description": "Derivatives exchange ID"
+          },
+          "coin_id": {
+            "type": "string",
+            "description": "Coin ID"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b"
+            ],
+            "description": "Liquidation model"
+          },
+          "duration": {
+            "type": "string",
+            "enum": [
+              "12h",
+              "24h",
+              "3d",
+              "7d",
+              "30d"
+            ],
+            "description": "Time range"
+          },
+          "updated_at": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Time the exchange data runs up to, UNIX timestamp in milliseconds"
+          },
+          "current_price": {
+            "type": "number",
+            "description": "Last price of the contract on this exchange in USDT"
+          },
+          "levels": {
+            "type": "array",
+            "description": "Estimated liquidation levels still open, highest price first",
+            "items": {
+              "type": "object",
+              "required": [
+                "price",
+                "side",
+                "leverage",
+                "value"
+              ],
+              "properties": {
+                "price": {
+                  "type": "number",
+                  "description": "Liquidation price in USDT"
+                },
+                "side": {
+                  "type": "string",
+                  "enum": [
+                    "long",
+                    "short"
+                  ],
+                  "description": "Side that would be liquidated"
+                },
+                "leverage": {
+                  "type": "integer",
+                  "description": "Assumed leverage"
+                },
+                "value": {
+                  "type": "number",
+                  "description": "Relative size from 0 to 1, on the same scale as the heatmap for the same exchange, coin, model and duration"
+                }
+              }
             }
           }
         }
