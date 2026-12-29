@@ -15892,7 +15892,7 @@
               },
               "total_volume": {
                 "type": "object",
-                "description": "Total trading volume keyed by currency",
+                "description": "24-hour trading volume keyed by currency",
                 "additionalProperties": {
                   "type": "number"
                 }
@@ -16415,7 +16415,7 @@
               },
               "total_volume": {
                 "type": "object",
-                "description": "Total trading volume in target currency",
+                "description": "24-hour trading volume in the target currency",
                 "additionalProperties": {
                   "type": "number"
                 }
@@ -17279,7 +17279,7 @@
               },
               "total_volume": {
                 "type": "object",
-                "description": "Total trading volume in target currency",
+                "description": "24-hour trading volume in the target currency",
                 "additionalProperties": {
                   "type": "number"
                 }
@@ -17680,7 +17680,7 @@
             "total_volume": {
               "type": "number",
               "nullable": true,
-              "description": "Total trading volume in target currency"
+              "description": "24-hour trading volume in the target currency"
             },
             "high_24h": {
               "type": "number",
@@ -25719,32 +25719,32 @@
                 "current_price": {
                   "type": "number",
                   "nullable": true,
-                  "description": "Current price in target currency"
+                  "description": "Current price in USD"
                 },
                 "market_cap": {
                   "type": "number",
                   "nullable": true,
-                  "description": "Market cap in target currency"
+                  "description": "Market cap in USD"
                 },
                 "total_volume": {
                   "type": "number",
                   "nullable": true,
-                  "description": "Total trading volume in target currency"
+                  "description": "24-hour trading volume in USD"
                 },
                 "high_24h": {
                   "type": "number",
                   "nullable": true,
-                  "description": "24-hour price high in target currency"
+                  "description": "24-hour price high in USD"
                 },
                 "low_24h": {
                   "type": "number",
                   "nullable": true,
-                  "description": "24-hour price low in target currency"
+                  "description": "24-hour price low in USD"
                 },
                 "price_change_24h": {
                   "type": "number",
                   "nullable": true,
-                  "description": "24-hour price change in target currency"
+                  "description": "24-hour price change in USD"
                 },
                 "price_change_percentage_24h": {
                   "type": "number",
@@ -25754,7 +25754,7 @@
                 "market_cap_change_24h": {
                   "type": "number",
                   "nullable": true,
-                  "description": "24-hour market cap change in target currency"
+                  "description": "24-hour market cap change in USD"
                 },
                 "market_cap_change_percentage_24h": {
                   "type": "number",
@@ -25782,37 +25782,37 @@
                 "price_change_percentage_1h_in_currency": {
                   "type": "number",
                   "nullable": true,
-                  "description": "1-hour price change percentage in target currency"
+                  "description": "1-hour price change percentage in USD"
                 },
                 "price_change_percentage_24h_in_currency": {
                   "type": "number",
                   "nullable": true,
-                  "description": "24-hour price change percentage in target currency"
+                  "description": "24-hour price change percentage in USD"
                 },
                 "price_change_percentage_7d_in_currency": {
                   "type": "number",
                   "nullable": true,
-                  "description": "7-day price change percentage in target currency"
+                  "description": "7-day price change percentage in USD"
                 },
                 "price_change_percentage_14d_in_currency": {
                   "type": "number",
                   "nullable": true,
-                  "description": "14-day price change percentage in target currency"
+                  "description": "14-day price change percentage in USD"
                 },
                 "price_change_percentage_30d_in_currency": {
                   "type": "number",
                   "nullable": true,
-                  "description": "30-day price change percentage in target currency"
+                  "description": "30-day price change percentage in USD"
                 },
                 "price_change_percentage_200d_in_currency": {
                   "type": "number",
                   "nullable": true,
-                  "description": "200-day price change percentage in target currency"
+                  "description": "200-day price change percentage in USD"
                 },
                 "price_change_percentage_1y_in_currency": {
                   "type": "number",
                   "nullable": true,
-                  "description": "1-year price change percentage in target currency"
+                  "description": "1-year price change percentage in USD"
                 }
               }
             }
@@ -25920,12 +25920,12 @@
                     "volume_24h": {
                       "type": "number",
                       "nullable": true,
-                      "description": "24-hour perpetuals trading volume in target currency"
+                      "description": "24-hour perpetuals trading volume in USD"
                     },
                     "open_interest_24h": {
                       "type": "number",
                       "nullable": true,
-                      "description": "24-hour perpetuals open interest in target currency"
+                      "description": "24-hour perpetuals open interest in USD"
                     }
                   }
                 }
@@ -25939,32 +25939,32 @@
               "current_price": {
                 "type": "number",
                 "nullable": true,
-                "description": "Current price in target currency"
+                "description": "Current price in USD"
               },
               "market_cap": {
                 "type": "number",
                 "nullable": true,
-                "description": "Market cap in target currency"
+                "description": "Market cap in USD"
               },
               "total_volume": {
                 "type": "number",
                 "nullable": true,
-                "description": "Total trading volume in target currency"
+                "description": "24-hour trading volume in USD"
               },
               "high_24h": {
                 "type": "number",
                 "nullable": true,
-                "description": "24-hour price high in target currency"
+                "description": "24-hour price high in USD"
               },
               "low_24h": {
                 "type": "number",
                 "nullable": true,
-                "description": "24-hour price low in target currency"
+                "description": "24-hour price low in USD"
               },
               "price_change_24h": {
                 "type": "number",
                 "nullable": true,
-                "description": "24-hour price change in target currency"
+                "description": "24-hour price change in USD"
               },
               "price_change_percentage_24h": {
                 "type": "number",
@@ -25974,7 +25974,7 @@
               "market_cap_change_24h": {
                 "type": "number",
                 "nullable": true,
-                "description": "24-hour market cap change in target currency"
+                "description": "24-hour market cap change in USD"
               },
               "market_cap_change_percentage_24h": {
                 "type": "number",
@@ -26002,37 +26002,37 @@
               "price_change_percentage_1h_in_currency": {
                 "type": "number",
                 "nullable": true,
-                "description": "1-hour price change percentage in target currency"
+                "description": "1-hour price change percentage in USD"
               },
               "price_change_percentage_24h_in_currency": {
                 "type": "number",
                 "nullable": true,
-                "description": "24-hour price change percentage in target currency"
+                "description": "24-hour price change percentage in USD"
               },
               "price_change_percentage_7d_in_currency": {
                 "type": "number",
                 "nullable": true,
-                "description": "7-day price change percentage in target currency"
+                "description": "7-day price change percentage in USD"
               },
               "price_change_percentage_14d_in_currency": {
                 "type": "number",
                 "nullable": true,
-                "description": "14-day price change percentage in target currency"
+                "description": "14-day price change percentage in USD"
               },
               "price_change_percentage_30d_in_currency": {
                 "type": "number",
                 "nullable": true,
-                "description": "30-day price change percentage in target currency"
+                "description": "30-day price change percentage in USD"
               },
               "price_change_percentage_200d_in_currency": {
                 "type": "number",
                 "nullable": true,
-                "description": "200-day price change percentage in target currency"
+                "description": "200-day price change percentage in USD"
               },
               "price_change_percentage_1y_in_currency": {
                 "type": "number",
                 "nullable": true,
-                "description": "1-year price change percentage in target currency"
+                "description": "1-year price change percentage in USD"
               }
             }
           },
@@ -26043,12 +26043,12 @@
               "volume_24h": {
                 "type": "number",
                 "nullable": true,
-                "description": "24-hour perpetuals trading volume in target currency"
+                "description": "24-hour perpetuals trading volume in USD"
               },
               "open_interest_24h": {
                 "type": "number",
                 "nullable": true,
-                "description": "24-hour perpetuals open interest in target currency"
+                "description": "24-hour perpetuals open interest in USD"
               }
             }
           },
@@ -27271,7 +27271,7 @@
             "total_volume": {
               "type": "number",
               "nullable": true,
-              "description": "Total trading volume in target currency"
+              "description": "24-hour trading volume in the target currency"
             },
             "high_24h": {
               "type": "number",
