@@ -14520,7 +14520,7 @@
               },
               "pool_created_at": {
                 "type": "string",
-                "description": "Pool creation timestamp"
+                "description": "Time of the first swap recorded for the pool, which can be later than its onchain creation"
               },
               "fdv_usd": {
                 "type": "string",
@@ -15658,7 +15658,7 @@
                     "type": "string"
                   }
                 ],
-                "description": "Whether the token is a honeypot (boolean or 'unknown')"
+                "description": "Whether the token is a honeypot (boolean or 'unknown'). Not supported for Solana"
               },
               "is_nsfw": {
                 "type": "boolean",
@@ -16596,7 +16596,7 @@
                     },
                     "pool_created_at": {
                       "type": "string",
-                      "description": "Pool creation timestamp"
+                      "description": "Time of the first swap recorded for the pool, which can be later than its onchain creation"
                     },
                     "fdv_usd": {
                       "type": "string",
@@ -16988,7 +16988,7 @@
                     },
                     "pool_created_at": {
                       "type": "string",
-                      "description": "Pool creation timestamp"
+                      "description": "Time of the first swap recorded for the pool, which can be later than its onchain creation"
                     },
                     "fdv_usd": {
                       "type": "string",
